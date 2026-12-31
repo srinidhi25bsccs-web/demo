@@ -6,6 +6,7 @@ import DashboardScreen from '../screens/DashboardScreen';
 import DriverPerformanceScreen from '../screens/DriverPerformanceScreen';
 import DriversScreen from '../screens/DriversScreen';
 import FuelMonitoringScreen from '../screens/FuelMonitoringScreen';
+import LiveTrackingScreen from '../screens/LiveTrackingScreen';
 import MaintenanceScreen from '../screens/MaintenanceScreen';
 import TripScreen from '../screens/TripScreen';
 import VehicleScreen from '../screens/VehicleScreen';
@@ -50,7 +51,11 @@ export default function AppStack({ onLogout }) {
       />
       <Stack.Screen name="Trips" component={TripScreen} />
       <Stack.Screen name="Fuel" component={FuelMonitoringScreen} />
-      <Stack.Screen name="Tracking" component={PlaceholderScreen} />
+      <Stack.Screen
+        name="Tracking"
+        component={LiveTrackingScreen}
+        options={{ title: 'Live Tracking' }}
+      />
       <Stack.Screen name="Maintenance" component={MaintenanceScreen} />
       <Stack.Screen name="Drivers" component={DriversScreen} />
       <Stack.Screen
