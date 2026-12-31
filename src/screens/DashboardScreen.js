@@ -25,6 +25,13 @@ const SHORTCUTS = [
   { title: 'Trips', subtitle: 'Active & past routes', route: 'Trips' },
   { title: 'Fuel', subtitle: 'Logs & efficiency', route: 'Fuel' },
   { title: 'Tracking', subtitle: 'Live GPS map', route: 'Tracking' },
+  { title: 'Maintenance', subtitle: 'Service & alerts', route: 'Maintenance' },
+  { title: 'Drivers', subtitle: 'Manage drivers', route: 'Drivers' },
+  {
+    title: 'Driver Performance',
+    subtitle: 'Rankings & scores',
+    route: 'DriverPerformance',
+  },
   { title: 'Reports', subtitle: 'Analytics & exports', route: 'Reports' },
 ];
 

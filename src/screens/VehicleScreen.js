@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  ActivityIndicator,
   FlatList,
   StyleSheet,
   Text,
@@ -17,7 +18,7 @@ const { colors, fonts, spacing, borderRadius } = theme;
 const STATUS_FILTERS = ['All', 'Active', 'Idle', 'Maintenance'];
 
 export default function VehicleScreen({ navigation }) {
-  const { vehicles } = useFleet();
+  const { vehicles, isLoaded } = useFleet();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('All');
 
@@ -77,28 +78,34 @@ export default function VehicleScreen({ navigation }) {
       </View>
 
       {/* Vehicle List */}
-      <FlatList
-        data={filteredVehicles}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <VehicleCard
-            vehicle={item}
-            onPress={(vehicle) =>
-              navigation?.navigate('AddVehicle', { vehicle })
-            }
-          />
-        )}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-        ListEmptyComponent={
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyTitle}>No vehicles found</Text>
-            <Text style={styles.emptySubtitle}>
-              Try adjusting your search or status filter.
-            </Text>
-          </View>
-        }
-      />
+      {!isLoaded ? (
+        <View style={styles.loadingState}>
+          <ActivityIndicator size="large" color={colors.primary} />
+        </View>
+      ) : (
+        <FlatList
+          data={filteredVehicles}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <VehicleCard
+              vehicle={item}
+              onPress={(vehicle) =>
+                navigation?.navigate('AddVehicle', { vehicle })
+              }
+            />
+          )}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={
+            <View style={styles.emptyState}>
+              <Text style={styles.emptyTitle}>No vehicles found</Text>
+              <Text style={styles.emptySubtitle}>
+                Try adjusting your search or status filter.
+              </Text>
+            </View>
+          }
+        />
+      )}
 
       {/* Add Vehicle Button */}
       <View style={styles.footer}>
@@ -159,6 +166,11 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.md,
+  },
+  loadingState: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   emptyState: {
     alignItems: 'center',
