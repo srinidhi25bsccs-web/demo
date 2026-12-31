@@ -49,13 +49,7 @@ export default function DashboardScreen({ navigation, onLogout }) {
 
   const handleLogoutPress = () => {
     if (Platform.OS === 'web') {
-      const confirmed =
-        typeof window !== 'undefined' && typeof window.confirm === 'function'
-          ? window.confirm('Are you sure you want to log out of FleetPulse?')
-          : true;
-      if (confirmed) {
-        performLogout?.();
-      }
+      performLogout?.();
       return;
     }
 

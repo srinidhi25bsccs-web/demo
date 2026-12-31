@@ -94,8 +94,12 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    await AsyncStorage.removeItem(SESSION_STORAGE_KEY);
     setUser(null);
+    try {
+      await AsyncStorage.removeItem(SESSION_STORAGE_KEY);
+    } catch {
+      // Ignore storage removal errors
+    }
   };
 
   return (
