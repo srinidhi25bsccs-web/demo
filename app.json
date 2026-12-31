@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "FleetPulse",
+    "slug": "demoapp",
+    "android": {
+      "package": "com.fleetpulse.app"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a0c7db71-b4f3-477d-8f4f-bbeb4e3f0a87"
+      }
+    },
+    "owner": "srinidhi-r"
+  }
+}

@@ -48,19 +48,7 @@ export default function DashboardScreen({ navigation, onLogout }) {
   });
 
   const handleLogoutPress = () => {
-    if (Platform.OS === 'web') {
-      performLogout?.();
-      return;
-    }
-
-    Alert.alert(
-      'Confirm Logout',
-      'Are you sure you want to log out of FleetPulse?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Logout', style: 'destructive', onPress: performLogout },
-      ]
-    );
+    performLogout?.();
   };
 
   return (
