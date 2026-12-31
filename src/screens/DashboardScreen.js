@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Alert,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -36,7 +37,8 @@ const SHORTCUTS = [
 ];
 
 export default function DashboardScreen({ navigation, onLogout }) {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const performLogout = onLogout || logout;
 
   const formattedDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -46,12 +48,23 @@ export default function DashboardScreen({ navigation, onLogout }) {
   });
 
   const handleLogoutPress = () => {
+    if (Platform.OS === 'web') {
+      const confirmed =
+        typeof window !== 'undefined' && typeof window.confirm === 'function'
+          ? window.confirm('Are you sure you want to log out of FleetPulse?')
+          : true;
+      if (confirmed) {
+        performLogout?.();
+      }
+      return;
+    }
+
     Alert.alert(
       'Confirm Logout',
       'Are you sure you want to log out of FleetPulse?',
       [
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Logout', style: 'destructive', onPress: onLogout },
+        { text: 'Logout', style: 'destructive', onPress: performLogout },
       ]
     );
   };
