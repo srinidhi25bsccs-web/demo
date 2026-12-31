@@ -8,6 +8,7 @@ import DriversScreen from '../screens/DriversScreen';
 import FuelMonitoringScreen from '../screens/FuelMonitoringScreen';
 import LiveTrackingScreen from '../screens/LiveTrackingScreen';
 import MaintenanceScreen from '../screens/MaintenanceScreen';
+import ReportsScreen from '../screens/ReportsScreen';
 import TripScreen from '../screens/TripScreen';
 import VehicleScreen from '../screens/VehicleScreen';
 import theme from '../theme/theme';
@@ -63,7 +64,7 @@ export default function AppStack({ onLogout }) {
         component={DriverPerformanceScreen}
         options={{ title: 'Driver Performance' }}
       />
-      <Stack.Screen name="Reports" component={PlaceholderScreen} />
+      <Stack.Screen name="Reports" component={ReportsScreen} />
     </Stack.Navigator>
   );
 }
