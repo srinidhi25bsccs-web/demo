@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AddVehicleScreen from '../screens/AddVehicleScreen';
 import DashboardScreen from '../screens/DashboardScreen';
+import DriversScreen from '../screens/DriversScreen';
 import FuelMonitoringScreen from '../screens/FuelMonitoringScreen';
 import MaintenanceScreen from '../screens/MaintenanceScreen';
 import TripScreen from '../screens/TripScreen';
@@ -50,6 +51,7 @@ export default function AppStack({ onLogout }) {
       <Stack.Screen name="Fuel" component={FuelMonitoringScreen} />
       <Stack.Screen name="Tracking" component={PlaceholderScreen} />
       <Stack.Screen name="Maintenance" component={MaintenanceScreen} />
+      <Stack.Screen name="Drivers" component={DriversScreen} />
       <Stack.Screen name="Reports" component={PlaceholderScreen} />
     </Stack.Navigator>
   );
