@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AddVehicleScreen from '../screens/AddVehicleScreen';
 import DashboardScreen from '../screens/DashboardScreen';
+import TripScreen from '../screens/TripScreen';
 import VehicleScreen from '../screens/VehicleScreen';
 import theme from '../theme/theme';
 
@@ -43,7 +44,7 @@ export default function AppStack({ onLogout }) {
           title: route?.params?.vehicle ? 'Edit Vehicle' : 'Add Vehicle',
         })}
       />
-      <Stack.Screen name="Trips" component={PlaceholderScreen} />
+      <Stack.Screen name="Trips" component={TripScreen} />
       <Stack.Screen name="Fuel" component={PlaceholderScreen} />
       <Stack.Screen name="Tracking" component={PlaceholderScreen} />
       <Stack.Screen name="Reports" component={PlaceholderScreen} />
