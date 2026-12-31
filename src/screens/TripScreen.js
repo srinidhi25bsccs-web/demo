@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import AppButton from '../components/AppButton';
 import AppInput from '../components/AppInput';
+import { useFleet } from '../context/FleetContext';
 import theme from '../theme/theme';
 import { validateRequired } from '../utils/validation';
 
@@ -54,6 +55,7 @@ function formatDuration(startMs, endMs) {
 }
 
 export default function TripScreen() {
+  const { trips: tripHistory, addTrip } = useFleet();
   const [vehicleNumber, setVehicleNumber] = useState('');
   const [driver, setDriver] = useState('');
   const [startLocation, setStartLocation] = useState('');
@@ -61,7 +63,6 @@ export default function TripScreen() {
   const [errors, setErrors] = useState({});
 
   const [activeTrip, setActiveTrip] = useState(null);
-  const [tripHistory, setTripHistory] = useState(INITIAL_TRIP_HISTORY);
 
   const clearError = (field) => {
     if (errors[field]) {
@@ -112,7 +113,7 @@ export default function TripScreen() {
       duration: formatDuration(activeTrip.startMs, now.getTime()),
     };
 
-    setTripHistory((prev) => [completedTrip, ...prev]);
+    addTrip(completedTrip);
     setActiveTrip(null);
     setVehicleNumber('');
     setDriver('');

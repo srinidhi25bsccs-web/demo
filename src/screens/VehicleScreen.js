@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   FlatList,
   StyleSheet,
@@ -9,30 +9,17 @@ import {
 } from 'react-native';
 import AppButton from '../components/AppButton';
 import VehicleCard from '../components/VehicleCard';
+import { useFleet } from '../context/FleetContext';
 import theme from '../theme/theme';
-import sampleVehicles from '../utils/sampleVehicles';
 
 const { colors, fonts, spacing, borderRadius } = theme;
 
 const STATUS_FILTERS = ['All', 'Active', 'Idle', 'Maintenance'];
 
-export default function VehicleScreen({ navigation, route }) {
-  const [vehicles, setVehicles] = useState(sampleVehicles);
+export default function VehicleScreen({ navigation }) {
+  const { vehicles } = useFleet();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('All');
-
-  useEffect(() => {
-    const savedVehicle = route?.params?.savedVehicle;
-    if (!savedVehicle) return;
-
-    setVehicles((prev) => {
-      const exists = prev.some((v) => v.id === savedVehicle.id);
-      if (exists) {
-        return prev.map((v) => (v.id === savedVehicle.id ? savedVehicle : v));
-      }
-      return [savedVehicle, ...prev];
-    });
-  }, [route?.params?.savedVehicle]);
 
   const filteredVehicles = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();

@@ -3,6 +3,7 @@ import { ActivityIndicator, StatusBar, StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
+import { FleetProvider } from './src/context/FleetContext';
 import AppStack from './src/navigation/AppStack';
 import AuthStack from './src/navigation/AuthStack';
 import theme from './src/theme/theme';
@@ -33,7 +34,9 @@ export default function App() {
         backgroundColor={theme.colors.background}
       />
       <AuthProvider>
-        <RootNavigator />
+        <FleetProvider>
+          <RootNavigator />
+        </FleetProvider>
       </AuthProvider>
     </SafeAreaProvider>
   );

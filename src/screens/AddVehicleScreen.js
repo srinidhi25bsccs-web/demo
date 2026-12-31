@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import AppButton from '../components/AppButton';
 import AppInput from '../components/AppInput';
+import { useFleet } from '../context/FleetContext';
 import theme from '../theme/theme';
 import { validateRequired } from '../utils/validation';
 
@@ -18,6 +19,7 @@ const { colors, fonts, spacing, borderRadius } = theme;
 const STATUS_OPTIONS = ['Active', 'Idle', 'Maintenance'];
 
 export default function AddVehicleScreen({ navigation, route }) {
+  const { addVehicle, updateVehicle } = useFleet();
   const existingVehicle = route?.params?.vehicle;
   const isEditing = Boolean(existingVehicle);
 
@@ -74,7 +76,13 @@ export default function AddVehicleScreen({ navigation, route }) {
       lastUpdated: 'Just now',
     };
 
-    navigation.navigate('Vehicles', { savedVehicle });
+    if (isEditing) {
+      updateVehicle(savedVehicle);
+    } else {
+      addVehicle(savedVehicle);
+    }
+
+    navigation.goBack();
   };
 
   return (
