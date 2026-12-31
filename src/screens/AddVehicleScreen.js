@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -82,7 +83,11 @@ export default function AddVehicleScreen({ navigation, route }) {
       addVehicle(savedVehicle);
     }
 
-    navigation.goBack();
+    Alert.alert(
+      isEditing ? 'Vehicle Updated' : 'Vehicle Added',
+      `${savedVehicle.registrationNumber} has been ${isEditing ? 'updated' : 'added'} successfully.`,
+      [{ text: 'OK', onPress: () => navigation.goBack() }]
+    );
   };
 
   return (

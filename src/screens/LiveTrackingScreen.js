@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Alert,
   ScrollView,
   StyleSheet,
   Text,
@@ -79,6 +80,7 @@ export default function LiveTrackingScreen() {
       );
       if (refreshedSelected) setSelectedVehicle(refreshedSelected);
     }
+    Alert.alert('Map Refreshed', 'Vehicle GPS locations have been updated.');
   };
 
   return (

@@ -141,6 +141,10 @@ export default function DriversScreen() {
 
     await persistDrivers(nextDrivers);
     setModalVisible(false);
+    Alert.alert(
+      editingDriver ? 'Driver Updated' : 'Driver Added',
+      `${record.name} has been ${editingDriver ? 'updated' : 'added'} successfully.`
+    );
   };
 
   const handleDelete = (driver) => {
@@ -152,8 +156,10 @@ export default function DriversScreen() {
         {
           text: 'Delete',
           style: 'destructive',
-          onPress: () =>
-            persistDrivers(drivers.filter((d) => d.id !== driver.id)),
+          onPress: async () => {
+            await persistDrivers(drivers.filter((d) => d.id !== driver.id));
+            Alert.alert('Driver Deleted', `${driver.name} has been removed.`);
+          },
         },
       ]
     );

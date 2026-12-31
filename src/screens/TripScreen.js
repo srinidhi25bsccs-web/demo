@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -86,15 +87,18 @@ export default function TripScreen() {
     if (Object.keys(nextErrors).length > 0) return;
 
     const now = new Date();
+    const regNum = vehicleNumber.trim().toUpperCase();
     setActiveTrip({
       id: `TR-${Date.now()}`,
-      vehicleNumber: vehicleNumber.trim().toUpperCase(),
+      vehicleNumber: regNum,
       driver: driver.trim(),
       startLocation: startLocation.trim(),
       destination: destination.trim(),
       startMs: now.getTime(),
       startTime: formatTime(now),
     });
+
+    Alert.alert('Trip Started', `Trip for ${regNum} is now in progress.`);
   };
 
   const handleEndTrip = () => {
@@ -119,6 +123,11 @@ export default function TripScreen() {
     setDriver('');
     setStartLocation('');
     setDestination('');
+
+    Alert.alert(
+      'Trip Completed',
+      `Trip for ${completedTrip.vehicleNumber} saved (${completedTrip.distance}, ${completedTrip.duration}).`
+    );
   };
 
   return (
