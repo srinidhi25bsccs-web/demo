@@ -11,6 +11,7 @@ import {
 import AppButton from '../components/AppButton';
 import AppInput from '../components/AppInput';
 import theme from '../theme/theme';
+import { validateRegisterForm } from '../utils/validation';
 
 const { colors, fonts, spacing } = theme;
 
@@ -39,17 +40,14 @@ export default function RegisterScreen({
   };
 
   const handleRegister = () => {
-    const nextErrors = {};
-    if (!name.trim()) nextErrors.name = 'Name is required';
-    if (!email.trim()) nextErrors.email = 'Email is required';
-    if (!phone.trim()) nextErrors.phone = 'Phone number is required';
-    if (!companyName.trim()) nextErrors.companyName = 'Company name is required';
-    if (!password) nextErrors.password = 'Password is required';
-    if (password && confirmPassword !== password) {
-      nextErrors.confirmPassword = 'Passwords do not match';
-    } else if (!confirmPassword) {
-      nextErrors.confirmPassword = 'Confirm your password';
-    }
+    const nextErrors = validateRegisterForm({
+      name,
+      email,
+      phone,
+      companyName,
+      password,
+      confirmPassword,
+    });
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {

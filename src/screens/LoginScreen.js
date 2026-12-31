@@ -11,6 +11,7 @@ import {
 import AppButton from '../components/AppButton';
 import AppInput from '../components/AppInput';
 import theme from '../theme/theme';
+import { validateLoginForm } from '../utils/validation';
 
 const { colors, fonts, spacing } = theme;
 
@@ -25,13 +26,7 @@ export default function LoginScreen({
   const passwordInputRef = useRef(null);
 
   const handleLogin = () => {
-    const nextErrors = {};
-    if (!email.trim()) {
-      nextErrors.email = 'Email is required';
-    }
-    if (!password) {
-      nextErrors.password = 'Password is required';
-    }
+    const nextErrors = validateLoginForm({ email, password });
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
