@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   FlatList,
   StyleSheet,
@@ -16,13 +16,27 @@ const { colors, fonts, spacing, borderRadius } = theme;
 
 const STATUS_FILTERS = ['All', 'Active', 'Idle', 'Maintenance'];
 
-export default function VehicleScreen({ navigation }) {
+export default function VehicleScreen({ navigation, route }) {
+  const [vehicles, setVehicles] = useState(sampleVehicles);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('All');
 
+  useEffect(() => {
+    const savedVehicle = route?.params?.savedVehicle;
+    if (!savedVehicle) return;
+
+    setVehicles((prev) => {
+      const exists = prev.some((v) => v.id === savedVehicle.id);
+      if (exists) {
+        return prev.map((v) => (v.id === savedVehicle.id ? savedVehicle : v));
+      }
+      return [savedVehicle, ...prev];
+    });
+  }, [route?.params?.savedVehicle]);
+
   const filteredVehicles = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return sampleVehicles.filter((vehicle) => {
+    return vehicles.filter((vehicle) => {
       const matchesStatus =
         selectedStatus === 'All' || vehicle.status === selectedStatus;
       const matchesQuery =
@@ -82,7 +96,9 @@ export default function VehicleScreen({ navigation }) {
         renderItem={({ item }) => (
           <VehicleCard
             vehicle={item}
-            onPress={() => {}}
+            onPress={(vehicle) =>
+              navigation?.navigate('AddVehicle', { vehicle })
+            }
           />
         )}
         contentContainerStyle={styles.listContent}
