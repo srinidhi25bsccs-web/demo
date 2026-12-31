@@ -1,9 +1,21 @@
 import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import DashboardScreen from '../screens/DashboardScreen';
 import theme from '../theme/theme';
 
 const Stack = createNativeStackNavigator();
+
+function PlaceholderScreen({ route }) {
+  return (
+    <View style={styles.placeholder}>
+      <Text style={styles.placeholderTitle}>{route.name}</Text>
+      <Text style={styles.placeholderText}>
+        {route.name} module coming soon.
+      </Text>
+    </View>
+  );
+}
 
 export default function AppStack({ onLogout }) {
   return (
@@ -17,8 +29,35 @@ export default function AppStack({ onLogout }) {
       }}
     >
       <Stack.Screen name="Dashboard" options={{ title: 'FleetPulse' }}>
-        {() => <DashboardScreen onLogout={onLogout} />}
+        {({ navigation }) => (
+          <DashboardScreen navigation={navigation} onLogout={onLogout} />
+        )}
       </Stack.Screen>
+      <Stack.Screen name="Vehicles" component={PlaceholderScreen} />
+      <Stack.Screen name="Trips" component={PlaceholderScreen} />
+      <Stack.Screen name="Fuel" component={PlaceholderScreen} />
+      <Stack.Screen name="Tracking" component={PlaceholderScreen} />
+      <Stack.Screen name="Reports" component={PlaceholderScreen} />
     </Stack.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  placeholder: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: theme.colors.background,
+    padding: theme.spacing.lg,
+  },
+  placeholderTitle: {
+    fontSize: theme.fonts.size.xl,
+    fontWeight: theme.fonts.weight.bold,
+    color: theme.colors.primary,
+    marginBottom: theme.spacing.xs,
+  },
+  placeholderText: {
+    fontSize: theme.fonts.size.md,
+    color: theme.colors.textSecondary,
+  },
+});
