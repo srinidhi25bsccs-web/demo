@@ -10,15 +10,16 @@ import {
 } from 'react-native';
 import AppButton from '../components/AppButton';
 import AppInput from '../components/AppInput';
+import { useAuth } from '../context/AuthContext';
 import theme from '../theme/theme';
 import { validateRegisterForm } from '../utils/validation';
 
 const { colors, fonts, spacing } = theme;
 
 export default function RegisterScreen({
-  onRegisterSuccess,
   onNavigateToLogin,
 }) {
+  const { register } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -26,6 +27,8 @@ export default function RegisterScreen({
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [authError, setAuthError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const emailRef = useRef(null);
   const phoneRef = useRef(null);
@@ -39,7 +42,8 @@ export default function RegisterScreen({
     }
   };
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
+    setAuthError('');
     const nextErrors = validateRegisterForm({
       name,
       email,
@@ -51,13 +55,20 @@ export default function RegisterScreen({
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      onRegisterSuccess?.({
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        companyName: companyName.trim(),
-        password,
-      });
+      try {
+        setIsSubmitting(true);
+        await register({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          companyName: companyName.trim(),
+          password,
+        });
+      } catch (err) {
+        setAuthError(err.message || 'Registration failed. Please try again.');
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -168,9 +179,12 @@ export default function RegisterScreen({
             error={errors.confirmPassword}
           />
 
+          {authError ? <Text style={styles.authError}>{authError}</Text> : null}
+
           <AppButton
             title="Register"
             onPress={handleRegister}
+            loading={isSubmitting}
             style={styles.registerButton}
           />
         </View>
@@ -216,6 +230,12 @@ const styles = StyleSheet.create({
   },
   registerButton: {
     marginTop: spacing.sm,
+  },
+  authError: {
+    color: colors.danger,
+    fontSize: fonts.size.sm,
+    marginBottom: spacing.sm,
+    textAlign: 'center',
   },
   footer: {
     flexDirection: 'row',

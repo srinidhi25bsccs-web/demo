@@ -7,7 +7,7 @@ import theme from '../theme/theme';
 
 const Stack = createNativeStackNavigator();
 
-export default function AuthStack({ onAuthSuccess }) {
+export default function AuthStack() {
   return (
     <Stack.Navigator
       initialRouteName="Welcome"
@@ -30,7 +30,6 @@ export default function AuthStack({ onAuthSuccess }) {
       <Stack.Screen name="Login" options={{ title: '' }}>
         {({ navigation }) => (
           <LoginScreen
-            onLoginSuccess={onAuthSuccess}
             onForgotPassword={() => {}}
             onNavigateToRegister={() => navigation.navigate('Register')}
           />
@@ -40,7 +39,6 @@ export default function AuthStack({ onAuthSuccess }) {
       <Stack.Screen name="Register" options={{ title: '' }}>
         {({ navigation }) => (
           <RegisterScreen
-            onRegisterSuccess={onAuthSuccess}
             onNavigateToLogin={() => navigation.navigate('Login')}
           />
         )}

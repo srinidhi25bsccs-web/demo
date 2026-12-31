@@ -10,27 +10,38 @@ import {
 } from 'react-native';
 import AppButton from '../components/AppButton';
 import AppInput from '../components/AppInput';
+import { useAuth } from '../context/AuthContext';
 import theme from '../theme/theme';
 import { validateLoginForm } from '../utils/validation';
 
 const { colors, fonts, spacing } = theme;
 
 export default function LoginScreen({
-  onLoginSuccess,
   onForgotPassword,
   onNavigateToRegister,
 }) {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [authError, setAuthError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const passwordInputRef = useRef(null);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    setAuthError('');
     const nextErrors = validateLoginForm({ email, password });
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      onLoginSuccess?.({ email: email.trim(), password });
+      try {
+        setIsSubmitting(true);
+        await login({ email: email.trim(), password });
+      } catch (err) {
+        setAuthError(err.message || 'Login failed. Please try again.');
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -91,9 +102,12 @@ export default function LoginScreen({
             <Text style={styles.forgotText}>Forgot Password?</Text>
           </TouchableOpacity>
 
+          {authError ? <Text style={styles.authError}>{authError}</Text> : null}
+
           <AppButton
             title="Login"
             onPress={handleLogin}
+            loading={isSubmitting}
             style={styles.loginButton}
           />
         </View>
@@ -148,6 +162,12 @@ const styles = StyleSheet.create({
   },
   loginButton: {
     marginTop: spacing.xs,
+  },
+  authError: {
+    color: colors.danger,
+    fontSize: fonts.size.sm,
+    marginBottom: spacing.sm,
+    textAlign: 'center',
   },
   footer: {
     flexDirection: 'row',
