@@ -1,31 +1,27 @@
-import React from 'react';
-import { SafeAreaView, StatusBar, StyleSheet } from 'react-native';
-import WelcomeScreen from './src/screens/WelcomeScreen';
+import React, { useState } from 'react';
+import { StatusBar } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import AppStack from './src/navigation/AppStack';
+import AuthStack from './src/navigation/AuthStack';
 import theme from './src/theme/theme';
 
 export default function App() {
-  const handleLogin = () => {
-    // Navigate to Login screen
-  };
-
-  const handleRegister = () => {
-    // Navigate to Register screen
-  };
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaProvider>
       <StatusBar
         barStyle="dark-content"
         backgroundColor={theme.colors.background}
       />
-      <WelcomeScreen onLogin={handleLogin} onRegister={handleRegister} />
-    </SafeAreaView>
+      <NavigationContainer>
+        {isAuthenticated ? (
+          <AppStack onLogout={() => setIsAuthenticated(false)} />
+        ) : (
+          <AuthStack onAuthSuccess={() => setIsAuthenticated(true)} />
+        )}
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-});
